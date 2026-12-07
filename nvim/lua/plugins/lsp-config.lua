@@ -60,12 +60,16 @@ return {
 				capabilities = capabilities,
 				handlers = handlers,
 			})
+			vim.lsp.config('eslint', {
+				capabilities = capabilities,
+			})
 
 			-- Enable the LSP servers
 			vim.lsp.enable('ts_ls')
 			vim.lsp.enable('solargraph')
 			vim.lsp.enable('html')
 			vim.lsp.enable('lua_ls')
+			vim.lsp.enable('eslint')
 
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
 			vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {})
